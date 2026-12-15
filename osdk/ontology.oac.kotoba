@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-organism
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.itonamiorganism.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-organism")
+  (:iri-base "https://itonami.cloud/ns/itonami-organism#")
+
+  (class :itonami-organism/Organism
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-organism/DomainGovernedArtifact])
+    (:primary-key :itonami-organism/entityId)
+    (:required [:itonami-organism/entityId :itonami-organism/name :itonami-organism/generation :itonami-organism/isDormant :itonami-organism/lastPulseAt])
+    (:invariant "An Organism must have at least one non-failing VitalOrgan; if all organs are failing, the organism is marked dormant.")
+    (:meaning "governor"))
+
+  (class :itonami-organism/VitalOrgan
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-organism/DomainGovernedArtifact])
+    (:primary-key :itonami-organism/entityId)
+    (:required [:itonami-organism/entityId :itonami-organism/organType :itonami-organism/vitalityScore :itonami-organism/isFailing :itonami-organism/lastInspectionAt])
+    (:invariant "A SocialBond with strength above 0.5 must not be severed without a corresponding WatchdogSignal of severity critical.")
+    (:meaning "validator"))
+
+  (class :itonami-organism/SocialBond
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-organism/DomainGovernedArtifact])
+    (:primary-key :itonami-organism/entityId)
+    (:required [:itonami-organism/entityId :itonami-organism/bondType :itonami-organism/strength :itonami-organism/isSevered :itonami-organism/formedAt])
+    (:invariant "A NarrativeArc cannot have a chapterCount greater than zero unless at least one TrajectoryRecord is linked with progressRatio above 0.0.")
+    (:meaning "validator"))
+
+  (class :itonami-organism/NarrativeArc
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-organism/DomainGovernedArtifact])
+    (:primary-key :itonami-organism/entityId)
+    (:required [:itonami-organism/entityId :itonami-organism/arcTitle :itonami-organism/chapterCount :itonami-organism/isClimactic :itonami-organism/lastChapterAt])
+    (:invariant "If a WatchdogSignal with severity critical remains unacknowledged for more than 24 hours, a new critical signal must be emitted.")
+    (:meaning "governor"))
+
+  (class :itonami-organism/WatchdogSignal
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-organism/DomainGovernedArtifact])
+    (:primary-key :itonami-organism/entityId)
+    (:required [:itonami-organism/entityId :itonami-organism/severity :itonami-organism/signalValue :itonami-organism/isAcknowledged :itonami-organism/emittedAt])
+    (:invariant "A TrajectoryRecord that is not reversed must always have a progressRatio greater than or equal to its previously recorded value.")
+    (:meaning "validator"))
+
+  (class :itonami-organism/TrajectoryRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-organism/DomainGovernedArtifact])
+    (:primary-key :itonami-organism/entityId)
+    (:required [:itonami-organism/entityId :itonami-organism/pathLabel :itonami-organism/progressRatio :itonami-organism/isReversed :itonami-organism/recordedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A recorded data point tracking the movement or progression of an organism or organ along a defined path."))
+
+  (relation :itonami-organism/organismHasOrgan
+    (:from :itonami-organism/Organism)
+    (:to :itonami-organism/VitalOrgan)
+    (:foreign-key :itonami-organism/entityId))
+
+  (relation :itonami-organism/organismHasBond
+    (:from :itonami-organism/Organism)
+    (:to :itonami-organism/SocialBond)
+    (:foreign-key :itonami-organism/entityId))
+
+  (relation :itonami-organism/organismHasArc
+    (:from :itonami-organism/Organism)
+    (:to :itonami-organism/NarrativeArc)
+    (:foreign-key :itonami-organism/entityId))
+
+  (relation :itonami-organism/organEmitsSignal
+    (:from :itonami-organism/VitalOrgan)
+    (:to :itonami-organism/WatchdogSignal)
+    (:foreign-key :itonami-organism/entityId))
+
+  (relation :itonami-organism/arcTracksTrajectory
+    (:from :itonami-organism/NarrativeArc)
+    (:to :itonami-organism/TrajectoryRecord)
+    (:foreign-key :itonami-organism/entityId))
+
+  (action :itonami-organism/pulse-organism
+    (:target :itonami-organism/Organism)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the organism's lastPulseAt timestamp and sets isDormant to false, simulating a vital pulse."))
+
+  (action :itonami-organism/inspect-organ
+    (:target :itonami-organism/VitalOrgan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Refreshes the vitalityScore and lastInspectionAt for the targeted organ, resetting isFailing if score exceeds 0.7."))
+
+  (action :itonami-organism/sever-bond
+    (:target :itonami-organism/SocialBond)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets isSevered to true and zeroes out the bond strength for the targeted social bond."))
+
+  (action :itonami-organism/advance-arc
+    (:target :itonami-organism/NarrativeArc)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Increments chapterCount by one and updates lastChapterAt; sets isClimactic to true when chapterCount reaches 12."))
+
+  (action :itonami-organism/acknowledge-signal
+    (:target :itonami-organism/WatchdogSignal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets isAcknowledged to true on the targeted watchdog signal to clear the alert."))
+
+  (action :itonami-organism/reverse-trajectory
+    (:target :itonami-organism/TrajectoryRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Toggles isReversed to its opposite value and recalculates progressRatio accordingly."))
+
+)
