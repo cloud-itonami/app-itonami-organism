@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-organism-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiOrganism",
+  "ontologySha256": "4069b579ea753a88705a80c0ae9c48f499c871f7918bd47861898163a8d2516d",
+  "ontologyMetadataSha256": "85b47d49800c3dc05d9f897798f0fa4e4db40ae906e40f3fdd05999abebb1969",
+  "sdkTreeSha256": "040807a1babeadeb9b33551c50bd6b71a16265351b6af032af72d3ce4fbd7c38",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "27f06624d30e1dc728a6ee98878956a5d3e895ef7856aa706ba929ad4b91add3"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "7ba72f653c094a675590079cdd5d09bfa1f0011c739db6da6bb8ef3182af845b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "00510e2b3b85a92a456c295bfece67baa7a74ec3b009583d54300d068dea5022"
+    },
+    {
+      "path": "sdk/ontology/actions/acknowledgeSignal.ts",
+      "sha256": "c8b2541b93aba9486311d815eacbaa8ea3b04800976ee2ff12e4217705da8c28"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceArc.ts",
+      "sha256": "ee397c99c324679dad885afc92a8100197c8df4d41243a9cd3735cc8a10aede2"
+    },
+    {
+      "path": "sdk/ontology/actions/inspectOrgan.ts",
+      "sha256": "30371b1a5d7f4b2c3469c5067d83e611c7d6461a70985dbfa6086ab5a2daa557"
+    },
+    {
+      "path": "sdk/ontology/actions/pulseOrganism.ts",
+      "sha256": "32abd72dbc3491f2114930e5503ea407ed518f355a6cb166342957b001967f55"
+    },
+    {
+      "path": "sdk/ontology/actions/reverseTrajectory.ts",
+      "sha256": "2dfb61b64ec6617877656a775620dfc159a2b02dabdbd7ddf56433e37c77a96e"
+    },
+    {
+      "path": "sdk/ontology/actions/severBond.ts",
+      "sha256": "d93f4fa4147a94b5dd369489a486372725c6a2de073d884ee8cb964024c7ec5c"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "2e3990dd07bc9b80c9114590ffc81dc8fd9c83afc87e0ce406b7a86e8574686d"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c64499664c81d70a2e35ec43450f8db5cad4f35671a8bd891c1a49b1a2bce03b"
+    },
+    {
+      "path": "sdk/ontology/objects/NarrativeArc.ts",
+      "sha256": "3cdf4067769b838820c6d86de8c386b338de7ac51a1c957fd08f687c1e480268"
+    },
+    {
+      "path": "sdk/ontology/objects/Organism.ts",
+      "sha256": "86883f53404e913757265de0f88c2e9b911c8671b4affffeabc4f2e73fd98b2b"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialBond.ts",
+      "sha256": "7002f584e7973b202dab1b1cd821b39bb138245731fa4ba810e47affd714a3ba"
+    },
+    {
+      "path": "sdk/ontology/objects/TrajectoryRecord.ts",
+      "sha256": "6410dfd1294b3b94659067668a7947bd4c8dc80993ec6685f14b1b8dfc2a2eaf"
+    },
+    {
+      "path": "sdk/ontology/objects/VitalOrgan.ts",
+      "sha256": "8e4badbe164b27711375dc9a3e619e522654a699638eafb75d4dd274c2581ed3"
+    },
+    {
+      "path": "sdk/ontology/objects/WatchdogSignal.ts",
+      "sha256": "9f829e407fe3d0160f8249abeff4d7f0c69fdee617be18b2e21e3589e83ea885"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
