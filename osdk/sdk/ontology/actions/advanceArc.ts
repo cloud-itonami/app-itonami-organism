@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace advanceArc {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    arcTitle: {
-      displayName: 'ArcTitle';
+    arcPhase: {
+      displayName: 'ArcPhase';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    chapterCount: {
-      displayName: 'ChapterCount';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,14 +53,32 @@ export namespace advanceArc {
       nullable: false;
       type: 'string';
     };
-    isClimactic: {
-      displayName: 'IsClimactic';
+    isReversed: {
+      displayName: 'IsReversed';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    lastChapterAt: {
-      displayName: 'LastChapterAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    progressRatio: {
+      displayName: 'ProgressRatio';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    startedAt: {
+      displayName: 'StartedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -80,12 +98,12 @@ export namespace advanceArc {
   };
 
   /**
-   * Increments chapterCount by one and updates lastChapterAt; sets isClimactic to true when chapterCount reaches 12.
+   * Advances the narrative arc to the next phase, incrementing progressRatio and updating arcPhase.
    */
   export interface Params {
-    readonly arcTitle: ActionParam.PrimitiveType<'string'>;
+    readonly arcPhase: ActionParam.PrimitiveType<'string'>;
 
-    readonly chapterCount: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,9 +115,15 @@ export namespace advanceArc {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isClimactic: ActionParam.PrimitiveType<'boolean'>;
+    readonly isReversed: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastChapterAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly progressRatio: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace advanceArc {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Increments chapterCount by one and updates lastChapterAt; sets isClimactic to true when chapterCount reaches 12.
+     * Advances the narrative arc to the next phase, incrementing progressRatio and updating arcPhase.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: advanceArc.Params,
@@ -124,28 +148,31 @@ export namespace advanceArc {
 }
 
 /**
- * Increments chapterCount by one and updates lastChapterAt; sets isClimactic to true when chapterCount reaches 12.
+ * Advances the narrative arc to the next phase, incrementing progressRatio and updating arcPhase.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} arcTitle
- * @param {ActionParam.PrimitiveType<"integer">} chapterCount
+ * @param {ActionParam.PrimitiveType<"string">} arcPhase
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isClimactic
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastChapterAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} isReversed
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} progressRatio
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface advanceArc extends ActionDefinition<advanceArc.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'advanceArc';
-    description: 'Increments chapterCount by one and updates lastChapterAt; sets isClimactic to true when chapterCount reaches 12.';
+    description: 'Advances the narrative arc to the next phase, incrementing progressRatio and updating arcPhase.';
     displayName: 'Advance Arc';
     modifiedEntities: {
       NarrativeArc: {

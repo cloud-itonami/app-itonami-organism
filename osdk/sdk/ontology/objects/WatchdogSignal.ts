@@ -17,6 +17,7 @@ import type {
 
 export namespace WatchdogSignal {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'emittedAt'
@@ -24,16 +25,24 @@ export namespace WatchdogSignal {
     | 'executionMode'
     | 'governanceStatus'
     | 'isAcknowledged'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'severity'
-    | 'signalValue'
+    | 'signalCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentOrgan: $SingleLinkAccessor<VitalOrgan>;
+    readonly targetOrgan: VitalOrgan.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +88,27 @@ export namespace WatchdogSignal {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Severity'
      */
     readonly severity: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignalValue'
+     *   display name: 'SignalCount'
      */
-    readonly signalValue: $PropType['double'] | undefined;
+    readonly signalCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface WatchdogSignal extends $ObjectTypeDefinition {
     strictProps: WatchdogSignal.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WatchdogSignal';
-    description: 'An alert or monitoring signal emitted when an organ or organism deviates from expected parameters.';
+    description: 'An alert signal emitted by the observatory organ when anomalous conditions are detected within the organism.';
     displayName: 'Watchdog Signal';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface WatchdogSignal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentOrgan: $ObjectMetadata.Link<VitalOrgan, false>;
+      targetOrgan: $ObjectMetadata.Link<VitalOrgan, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +223,27 @@ export interface WatchdogSignal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Severity'
        */
       severity: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignalValue'
+       *   display name: 'SignalCount'
        */
-      signalValue: $PropertyDef<'double', 'nullable', 'single'>;
+      signalCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

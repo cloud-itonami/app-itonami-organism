@@ -2,7 +2,7 @@
   "actionTypes": {
     "acknowledge-signal": {
       "apiName": "acknowledge-signal",
-      "description": "Sets isAcknowledged to true on the targeted watchdog signal to clear the alert.",
+      "description": "Acknowledges a watchdog signal, setting isAcknowledged to true to suppress further escalation.",
       "displayName": "Acknowledge Signal",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -118,6 +127,24 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "severity": {
           "dataType": {
             "type": "string"
@@ -127,12 +154,12 @@
           "required": true,
           "typeClasses": []
         },
-        "signalValue": {
+        "signalCount": {
           "dataType": {
-            "type": "double"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "SignalValue",
+          "displayName": "SignalCount",
           "required": true,
           "typeClasses": []
         },
@@ -160,7 +187,7 @@
     },
     "advance-arc": {
       "apiName": "advance-arc",
-      "description": "Increments chapterCount by one and updates lastChapterAt; sets isClimactic to true when chapterCount reaches 12.",
+      "description": "Advances the narrative arc to the next phase, incrementing progressRatio and updating arcPhase.",
       "displayName": "Advance Arc",
       "operations": [
         {
@@ -169,480 +196,24 @@
         }
       ],
       "parameters": {
-        "arcTitle": {
+        "arcPhase": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ArcTitle",
+          "displayName": "ArcPhase",
           "required": true,
           "typeClasses": []
         },
-        "chapterCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ChapterCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isClimactic": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsClimactic",
-          "required": true,
-          "typeClasses": []
-        },
-        "lastChapterAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastChapterAt",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.advance-arc",
-      "status": "ACTIVE"
-    },
-    "inspect-organ": {
-      "apiName": "inspect-organ",
-      "description": "Refreshes the vitalityScore and lastInspectionAt for the targeted organ, resetting isFailing if score exceeds 0.7.",
-      "displayName": "Inspect Organ",
-      "operations": [
-        {
-          "objectTypeApiName": "VitalOrgan",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isFailing": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsFailing",
-          "required": true,
-          "typeClasses": []
-        },
-        "lastInspectionAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastInspectionAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "organType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "OrganType",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        },
-        "vitalityScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "VitalityScore",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.inspect-organ",
-      "status": "ACTIVE"
-    },
-    "pulse-organism": {
-      "apiName": "pulse-organism",
-      "description": "Updates the organism's lastPulseAt timestamp and sets isDormant to false, simulating a vital pulse.",
-      "displayName": "Pulse Organism",
-      "operations": [
-        {
-          "objectTypeApiName": "Organism",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "generation": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "Generation",
-          "required": true,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isDormant": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsDormant",
-          "required": true,
-          "typeClasses": []
-        },
-        "lastPulseAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastPulseAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "name": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Name",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.pulse-organism",
-      "status": "ACTIVE"
-    },
-    "reverse-trajectory": {
-      "apiName": "reverse-trajectory",
-      "description": "Toggles isReversed to its opposite value and recalculates progressRatio accordingly.",
-      "displayName": "Reverse Trajectory",
-      "operations": [
-        {
-          "objectTypeApiName": "TrajectoryRecord",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -741,13 +312,13 @@
           "required": true,
           "typeClasses": []
         },
-        "pathLabel": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PathLabel",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "progressRatio": {
@@ -759,12 +330,21 @@
           "required": true,
           "typeClasses": []
         },
-        "recordedAt": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "startedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RecordedAt",
+          "displayName": "StartedAt",
           "required": false,
           "typeClasses": []
         },
@@ -787,27 +367,27 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.reverse-trajectory",
+      "rid": "ri.action.advance-arc",
       "status": "ACTIVE"
     },
-    "sever-bond": {
-      "apiName": "sever-bond",
-      "description": "Sets isSevered to true and zeroes out the bond strength for the targeted social bond.",
-      "displayName": "Sever Bond",
+    "inspect-organ": {
+      "apiName": "inspect-organ",
+      "description": "Performs a diagnostic inspection of a vital organ, updating healthRatio and lastInspectedAt.",
+      "displayName": "Inspect Organ",
       "operations": [
         {
-          "objectTypeApiName": "SocialBond",
+          "objectTypeApiName": "VitalOrgan",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "bondType": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BondType",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -864,14 +444,569 @@
             }
           }
         },
-        "formedAt": {
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "healthRatio": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "HealthRatio",
+          "required": true,
+          "typeClasses": []
+        },
+        "isSevered": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsSevered",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastInspectedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "FormedAt",
+          "displayName": "LastInspectedAt",
           "required": false,
           "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "organType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OrganType",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.inspect-organ",
+      "status": "ACTIVE"
+    },
+    "pulse-organism": {
+      "apiName": "pulse-organism",
+      "description": "Triggers a vitality pulse across the organism, updating the lastPulseAt timestamp and recalculating the vitalityScore.",
+      "displayName": "Pulse Organism",
+      "operations": [
+        {
+          "objectTypeApiName": "Organism",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isDormant": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsDormant",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastPulseAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastPulseAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "name": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Name",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "vitalityScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "VitalityScore",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.pulse-organism",
+      "status": "ACTIVE"
+    },
+    "reverse-trajectory": {
+      "apiName": "reverse-trajectory",
+      "description": "Marks a trajectory record as reversed, enabling rollback of narrative state.",
+      "displayName": "Reverse Trajectory",
+      "operations": [
+        {
+          "objectTypeApiName": "TrajectoryRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "deviationMagnitude": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DeviationMagnitude",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isReversed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsReversed",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "recordedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RecordedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "trajectoryPoint": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TrajectoryPoint",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.reverse-trajectory",
+      "status": "ACTIVE"
+    },
+    "sever-bond": {
+      "apiName": "sever-bond",
+      "description": "Severs a social bond, setting isSevered to true and decrementing bondStrength.",
+      "displayName": "Sever Bond",
+      "operations": [
+        {
+          "objectTypeApiName": "SocialBond",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "bondStrength": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "BondStrength",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
         },
         "governanceStatus": {
           "dataType": {
@@ -917,12 +1052,39 @@
           "required": true,
           "typeClasses": []
         },
-        "strength": {
+        "lastPulseAt": {
           "dataType": {
-            "type": "double"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "Strength",
+          "displayName": "LastPulseAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resonanceFrequency": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ResonanceFrequency",
           "required": true,
           "typeClasses": []
         },
@@ -951,117 +1113,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-organism under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "NarrativeArc": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1074,7 +1228,7 @@
           "cardinality": "ONE",
           "displayName": "parentOrganism",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Organism.organism-has-arc.NarrativeArc",
+          "linkTypeRid": "ri.Organism.organism-carries-narrative-arc.NarrativeArc",
           "objectTypeApiName": "Organism",
           "status": "ACTIVE"
         },
@@ -1082,7 +1236,7 @@
           "apiName": "trajectoryRecords",
           "cardinality": "MANY",
           "displayName": "trajectoryRecords",
-          "linkTypeRid": "ri.NarrativeArc.arc-tracks-trajectory.TrajectoryRecord",
+          "linkTypeRid": "ri.NarrativeArc.narrative-arc-has-trajectory-record.TrajectoryRecord",
           "objectTypeApiName": "TrajectoryRecord",
           "status": "ACTIVE"
         }
@@ -1091,7 +1245,7 @@
         "aliases": [],
         "apiName": "NarrativeArc",
         "datasources": [],
-        "description": "A story trajectory that tracks the evolution of an organism or its organs over time.",
+        "description": "A structured story progression segment that tracks the organism's narrative state through defined phases.",
         "displayName": "Narrative Arc",
         "icon": {
           "color": "#2D72D2",
@@ -1101,24 +1255,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "arcTitle": {
+          "arcPhase": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArcTitle",
-            "rid": "ri.NarrativeArc.arcTitle",
+            "displayName": "ArcPhase",
+            "rid": "ri.NarrativeArc.arcPhase",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "chapterCount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ChapterCount",
-            "rid": "ri.NarrativeArc.chapterCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.NarrativeArc.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1185,24 +1339,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isClimactic": {
+          "isReversed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsClimactic",
-            "rid": "ri.NarrativeArc.isClimactic",
+            "displayName": "IsReversed",
+            "rid": "ri.NarrativeArc.isReversed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastChapterAt": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.NarrativeArc.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "progressRatio": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ProgressRatio",
+            "rid": "ri.NarrativeArc.progressRatio",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.NarrativeArc.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastChapterAt",
-            "rid": "ri.NarrativeArc.lastChapterAt",
+            "displayName": "StartedAt",
+            "rid": "ri.NarrativeArc.startedAt",
             "status": {
               "type": "active"
             },
@@ -1243,7 +1433,7 @@
     "Organism": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1252,27 +1442,45 @@
       },
       "linkTypes": [
         {
-          "apiName": "organRecords",
+          "apiName": "vitalOrgans",
           "cardinality": "MANY",
-          "displayName": "organRecords",
-          "linkTypeRid": "ri.Organism.organism-has-organ.VitalOrgan",
+          "displayName": "vitalOrgans",
+          "linkTypeRid": "ri.Organism.organism-has-vital-organ.VitalOrgan",
           "objectTypeApiName": "VitalOrgan",
           "status": "ACTIVE"
         },
         {
-          "apiName": "bondRecords",
+          "apiName": "socialBonds",
           "cardinality": "MANY",
-          "displayName": "bondRecords",
-          "linkTypeRid": "ri.Organism.organism-has-bond.SocialBond",
+          "displayName": "socialBonds",
+          "linkTypeRid": "ri.Organism.organism-maintains-social-bond.SocialBond",
           "objectTypeApiName": "SocialBond",
           "status": "ACTIVE"
         },
         {
-          "apiName": "arcRecords",
+          "apiName": "narrativeArcs",
           "cardinality": "MANY",
-          "displayName": "arcRecords",
-          "linkTypeRid": "ri.Organism.organism-has-arc.NarrativeArc",
+          "displayName": "narrativeArcs",
+          "linkTypeRid": "ri.Organism.organism-carries-narrative-arc.NarrativeArc",
           "objectTypeApiName": "NarrativeArc",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-organism-to-repository-anchor.Organism",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-organism-to-canonical-parent.Organism",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1280,7 +1488,7 @@
         "aliases": [],
         "apiName": "Organism",
         "datasources": [],
-        "description": "The root living entity that encompasses all organs, social bonds, and narrative arcs.",
+        "description": "The central living entity that aggregates vital organs, social bonds, and narrative arcs into a coherent whole.",
         "displayName": "Organism",
         "icon": {
           "color": "#2D72D2",
@@ -1290,6 +1498,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Organism.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1332,18 +1552,6 @@
             },
             "displayName": "ExecutionMode",
             "rid": "ri.Organism.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "generation": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "Generation",
-            "rid": "ri.Organism.generation",
             "status": {
               "type": "active"
             },
@@ -1398,6 +1606,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Organism.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Organism.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1421,6 +1653,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "vitalityScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "VitalityScore",
+            "rid": "ri.Organism.vitalityScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.Organism",
@@ -1432,7 +1676,7 @@
     "SocialBond": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1445,7 +1689,7 @@
           "cardinality": "ONE",
           "displayName": "parentOrganism",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Organism.organism-has-bond.SocialBond",
+          "linkTypeRid": "ri.Organism.organism-maintains-social-bond.SocialBond",
           "objectTypeApiName": "Organism",
           "status": "ACTIVE"
         }
@@ -1454,7 +1698,7 @@
         "aliases": [],
         "apiName": "SocialBond",
         "datasources": [],
-        "description": "A relational connection between organisms or organs that governs interaction patterns.",
+        "description": "A relational link between organisms or between an organism and an external narrative entity, carrying trust and resonance metadata.",
         "displayName": "Social Bond",
         "icon": {
           "color": "#2D72D2",
@@ -1464,12 +1708,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "bondType": {
+          "bondStrength": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "BondStrength",
+            "rid": "ri.SocialBond.bondStrength",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BondType",
-            "rid": "ri.SocialBond.bondType",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialBond.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1524,18 +1780,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "formedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "FormedAt",
-            "rid": "ri.SocialBond.formedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1560,12 +1804,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "strength": {
+          "lastPulseAt": {
             "dataType": {
-              "type": "double"
+              "type": "timestamp"
             },
-            "displayName": "Strength",
-            "rid": "ri.SocialBond.strength",
+            "displayName": "LastPulseAt",
+            "rid": "ri.SocialBond.lastPulseAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialBond.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialBond.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resonanceFrequency": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ResonanceFrequency",
+            "rid": "ri.SocialBond.resonanceFrequency",
             "status": {
               "type": "active"
             },
@@ -1606,7 +1886,7 @@
     "TrajectoryRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1619,7 +1899,7 @@
           "cardinality": "ONE",
           "displayName": "parentArc",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.NarrativeArc.arc-tracks-trajectory.TrajectoryRecord",
+          "linkTypeRid": "ri.NarrativeArc.narrative-arc-has-trajectory-record.TrajectoryRecord",
           "objectTypeApiName": "NarrativeArc",
           "status": "ACTIVE"
         }
@@ -1628,7 +1908,7 @@
         "aliases": [],
         "apiName": "TrajectoryRecord",
         "datasources": [],
-        "description": "A recorded data point tracking the movement or progression of an organism or organ along a defined path.",
+        "description": "An immutable record of movement or state change along the organism's narrative trajectory.",
         "displayName": "Trajectory Record",
         "icon": {
           "color": "#2D72D2",
@@ -1638,12 +1918,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TrajectoryRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.TrajectoryRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deviationMagnitude": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DeviationMagnitude",
+            "rid": "ri.TrajectoryRecord.deviationMagnitude",
             "status": {
               "type": "active"
             },
@@ -1710,24 +2014,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pathLabel": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PathLabel",
-            "rid": "ri.TrajectoryRecord.pathLabel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "progressRatio": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ProgressRatio",
-            "rid": "ri.TrajectoryRecord.progressRatio",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TrajectoryRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1740,6 +2032,30 @@
             },
             "displayName": "RecordedAt",
             "rid": "ri.TrajectoryRecord.recordedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TrajectoryRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trajectoryPoint": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TrajectoryPoint",
+            "rid": "ri.TrajectoryRecord.trajectoryPoint",
             "status": {
               "type": "active"
             },
@@ -1780,7 +2096,7 @@
     "VitalOrgan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1793,15 +2109,16 @@
           "cardinality": "ONE",
           "displayName": "parentOrganism",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Organism.organism-has-organ.VitalOrgan",
+          "linkTypeRid": "ri.Organism.organism-has-vital-organ.VitalOrgan",
           "objectTypeApiName": "Organism",
           "status": "ACTIVE"
         },
         {
-          "apiName": "signalRecords",
-          "cardinality": "MANY",
-          "displayName": "signalRecords",
-          "linkTypeRid": "ri.VitalOrgan.organ-emits-signal.WatchdogSignal",
+          "apiName": "relatedSignals",
+          "cardinality": "ONE",
+          "displayName": "relatedSignals",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.WatchdogSignal.watchdog-signal-targets-organ.VitalOrgan",
           "objectTypeApiName": "WatchdogSignal",
           "status": "ACTIVE"
         }
@@ -1810,7 +2127,7 @@
         "aliases": [],
         "apiName": "VitalOrgan",
         "datasources": [],
-        "description": "A critical organ or subsystem within the organism that sustains life functions.",
+        "description": "A critical subsystem of the organism responsible for a specific function such as narration, socialization, or observatory monitoring.",
         "displayName": "Vital Organ",
         "icon": {
           "color": "#2D72D2",
@@ -1820,6 +2137,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VitalOrgan.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1880,24 +2209,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFailing": {
+          "healthRatio": {
             "dataType": {
-              "type": "boolean"
+              "type": "double"
             },
-            "displayName": "IsFailing",
-            "rid": "ri.VitalOrgan.isFailing",
+            "displayName": "HealthRatio",
+            "rid": "ri.VitalOrgan.healthRatio",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastInspectionAt": {
+          "isSevered": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsSevered",
+            "rid": "ri.VitalOrgan.isSevered",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastInspectedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastInspectionAt",
-            "rid": "ri.VitalOrgan.lastInspectionAt",
+            "displayName": "LastInspectedAt",
+            "rid": "ri.VitalOrgan.lastInspectedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VitalOrgan.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1910,6 +2263,18 @@
             },
             "displayName": "OrganType",
             "rid": "ri.VitalOrgan.organType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VitalOrgan.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1939,18 +2304,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "vitalityScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "VitalityScore",
-            "rid": "ri.VitalOrgan.vitalityScore",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.VitalOrgan",
@@ -1962,7 +2315,7 @@
     "WatchdogSignal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1971,11 +2324,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentOrgan",
-          "cardinality": "ONE",
-          "displayName": "parentOrgan",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.VitalOrgan.organ-emits-signal.WatchdogSignal",
+          "apiName": "targetOrgan",
+          "cardinality": "MANY",
+          "displayName": "targetOrgan",
+          "linkTypeRid": "ri.WatchdogSignal.watchdog-signal-targets-organ.VitalOrgan",
           "objectTypeApiName": "VitalOrgan",
           "status": "ACTIVE"
         }
@@ -1984,7 +2336,7 @@
         "aliases": [],
         "apiName": "WatchdogSignal",
         "datasources": [],
-        "description": "An alert or monitoring signal emitted when an organ or organism deviates from expected parameters.",
+        "description": "An alert signal emitted by the observatory organ when anomalous conditions are detected within the organism.",
         "displayName": "Watchdog Signal",
         "icon": {
           "color": "#2D72D2",
@@ -1994,6 +2346,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WatchdogSignal.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2078,6 +2442,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WatchdogSignal.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WatchdogSignal.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "severity": {
             "dataType": {
               "type": "string"
@@ -2090,12 +2478,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signalValue": {
+          "signalCount": {
             "dataType": {
-              "type": "double"
+              "type": "integer"
             },
-            "displayName": "SignalValue",
-            "rid": "ri.WatchdogSignal.signalValue",
+            "displayName": "SignalCount",
+            "rid": "ri.WatchdogSignal.signalCount",
             "status": {
               "type": "active"
             },
@@ -2132,54 +2520,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiOrganismGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "itonamiOrganismGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-organism-to-repository-anchor.Organism",
+          "objectTypeApiName": "Organism",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiOrganismDomainItems",
+          "cardinality": "MANY",
+          "displayName": "itonamiOrganismDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-organism-to-canonical-parent.Organism",
+          "objectTypeApiName": "Organism",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiOrganism",
-    "description": "A living-system ontology that models an organism as a collection of interdependent vital organs, social structures, and narrative trajectories, governed by Kotoba S-form invariants.",
+    "description": "A Palantir Foundry ontology modeling a living narrative organism with vital organs, social bonds, watchdog signals, and trajectory arcs governed by Kotoba S-form invariants.",
     "displayName": "Itonami Organism Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-organism-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

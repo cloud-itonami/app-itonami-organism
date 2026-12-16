@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace inspectOrgan {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,22 +47,40 @@ export namespace inspectOrgan {
       nullable: false;
       type: 'string';
     };
-    isFailing: {
-      displayName: 'IsFailing';
+    healthRatio: {
+      displayName: 'HealthRatio';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    isSevered: {
+      displayName: 'IsSevered';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    lastInspectionAt: {
-      displayName: 'LastInspectionAt';
+    lastInspectedAt: {
+      displayName: 'LastInspectedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     organType: {
       displayName: 'OrganType';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -71,18 +95,14 @@ export namespace inspectOrgan {
       nullable: false;
       type: 'string';
     };
-    vitalityScore: {
-      displayName: 'VitalityScore';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
   };
 
   /**
-   * Refreshes the vitalityScore and lastInspectionAt for the targeted organ, resetting isFailing if score exceeds 0.7.
+   * Performs a diagnostic inspection of a vital organ, updating healthRatio and lastInspectedAt.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,23 +113,27 @@ export namespace inspectOrgan {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isFailing: ActionParam.PrimitiveType<'boolean'>;
+    readonly healthRatio: ActionParam.PrimitiveType<'double'>;
 
-    readonly lastInspectionAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isSevered: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly lastInspectedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly organType: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly vitalityScore: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Refreshes the vitalityScore and lastInspectionAt for the targeted organ, resetting isFailing if score exceeds 0.7.
+     * Performs a diagnostic inspection of a vital organ, updating healthRatio and lastInspectedAt.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: inspectOrgan.Params,
@@ -124,28 +148,31 @@ export namespace inspectOrgan {
 }
 
 /**
- * Refreshes the vitalityScore and lastInspectionAt for the targeted organ, resetting isFailing if score exceeds 0.7.
+ * Performs a diagnostic inspection of a vital organ, updating healthRatio and lastInspectedAt.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isFailing
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastInspectionAt]
+ * @param {ActionParam.PrimitiveType<"double">} healthRatio
+ * @param {ActionParam.PrimitiveType<"boolean">} isSevered
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastInspectedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} organType
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"double">} vitalityScore
  */
 export interface inspectOrgan extends ActionDefinition<inspectOrgan.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'inspectOrgan';
-    description: 'Refreshes the vitalityScore and lastInspectionAt for the targeted organ, resetting isFailing if score exceeds 0.7.';
+    description: 'Performs a diagnostic inspection of a vital organ, updating healthRatio and lastInspectedAt.';
     displayName: 'Inspect Organ';
     modifiedEntities: {
       VitalOrgan: {

@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace severBond {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bondType: {
-      displayName: 'BondType';
+    bondStrength: {
+      displayName: 'BondStrength';
       multiplicity: false;
       nullable: false;
+      type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -41,12 +47,6 @@ export namespace severBond {
       nullable: false;
       type: 'string';
     };
-    formedAt: {
-      displayName: 'FormedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
@@ -59,11 +59,29 @@ export namespace severBond {
       nullable: false;
       type: 'boolean';
     };
-    strength: {
-      displayName: 'Strength';
+    lastPulseAt: {
+      displayName: 'LastPulseAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    resonanceFrequency: {
+      displayName: 'ResonanceFrequency';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +98,12 @@ export namespace severBond {
   };
 
   /**
-   * Sets isSevered to true and zeroes out the bond strength for the targeted social bond.
+   * Severs a social bond, setting isSevered to true and decrementing bondStrength.
    */
   export interface Params {
-    readonly bondType: ActionParam.PrimitiveType<'string'>;
+    readonly bondStrength: ActionParam.PrimitiveType<'double'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -93,13 +113,17 @@ export namespace severBond {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly formedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isSevered: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly strength: ActionParam.PrimitiveType<'double'>;
+    readonly lastPulseAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resonanceFrequency: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace severBond {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets isSevered to true and zeroes out the bond strength for the targeted social bond.
+     * Severs a social bond, setting isSevered to true and decrementing bondStrength.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: severBond.Params,
@@ -124,28 +148,31 @@ export namespace severBond {
 }
 
 /**
- * Sets isSevered to true and zeroes out the bond strength for the targeted social bond.
+ * Severs a social bond, setting isSevered to true and decrementing bondStrength.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} bondType
+ * @param {ActionParam.PrimitiveType<"double">} bondStrength
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [formedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isSevered
- * @param {ActionParam.PrimitiveType<"double">} strength
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastPulseAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} resonanceFrequency
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface severBond extends ActionDefinition<severBond.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'severBond';
-    description: 'Sets isSevered to true and zeroes out the bond strength for the targeted social bond.';
+    description: 'Severs a social bond, setting isSevered to true and decrementing bondStrength.';
     displayName: 'Sever Bond';
     modifiedEntities: {
       SocialBond: {
