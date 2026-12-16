@@ -4,6 +4,8 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { VitalOrgan } from './VitalOrgan.js';
 import type { SocialBond } from './SocialBond.js';
 import type { NarrativeArc } from './NarrativeArc.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,25 +21,36 @@ import type {
 
 export namespace Organism {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'generation'
     | 'governanceStatus'
     | 'isDormant'
     | 'lastPulseAt'
     | 'name'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'vitalityScore';
 
   export interface Links {
-    readonly arcRecords: NarrativeArc.ObjectSet;
-    readonly bondRecords: SocialBond.ObjectSet;
-    readonly organRecords: VitalOrgan.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly narrativeArcs: NarrativeArc.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly socialBonds: SocialBond.ObjectSet;
+    readonly vitalOrgans: VitalOrgan.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,12 +78,6 @@ export namespace Organism {
     /**
      *   property status: active
      *
-     *   display name: 'Generation'
-     */
-    readonly generation: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -95,6 +102,18 @@ export namespace Organism {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -104,6 +123,12 @@ export namespace Organism {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VitalityScore'
+     */
+    readonly vitalityScore: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -134,7 +159,7 @@ export interface Organism extends $ObjectTypeDefinition {
     strictProps: Organism.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Organism';
-    description: 'The root living entity that encompasses all organs, social bonds, and narrative arcs.';
+    description: 'The central living entity that aggregates vital organs, social bonds, and narrative arcs into a coherent whole.';
     displayName: 'Organism';
     icon: {
       type: 'blueprint';
@@ -143,20 +168,28 @@ export interface Organism extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      arcRecords: $ObjectMetadata.Link<NarrativeArc, true>;
-      bondRecords: $ObjectMetadata.Link<SocialBond, true>;
-      organRecords: $ObjectMetadata.Link<VitalOrgan, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      narrativeArcs: $ObjectMetadata.Link<NarrativeArc, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      socialBonds: $ObjectMetadata.Link<SocialBond, true>;
+      vitalOrgans: $ObjectMetadata.Link<VitalOrgan, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,12 +217,6 @@ export interface Organism extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Generation'
-       */
-      generation: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -214,6 +241,18 @@ export interface Organism extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -223,6 +262,12 @@ export interface Organism extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VitalityScore'
+       */
+      vitalityScore: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.Organism';
     status: 'ACTIVE';

@@ -18,15 +18,18 @@ import type {
 
 export namespace NarrativeArc {
   export type PropertyKeys =
-    | 'arcTitle'
-    | 'chapterCount'
+    | 'arcPhase'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isClimactic'
-    | 'lastChapterAt'
+    | 'isReversed'
+    | 'ontologyVerificationState'
+    | 'progressRatio'
+    | 'repositoryAnchorId'
+    | 'startedAt'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -39,15 +42,15 @@ export namespace NarrativeArc {
     /**
      *   property status: active
      *
-     *   display name: 'ArcTitle'
+     *   display name: 'ArcPhase'
      */
-    readonly arcTitle: $PropType['string'] | undefined;
+    readonly arcPhase: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ChapterCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chapterCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +84,33 @@ export namespace NarrativeArc {
     /**
      *   property status: active
      *
-     *   display name: 'IsClimactic'
+     *   display name: 'IsReversed'
      */
-    readonly isClimactic: $PropType['boolean'] | undefined;
+    readonly isReversed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastChapterAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastChapterAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProgressRatio'
+     */
+    readonly progressRatio: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedAt'
+     */
+    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +153,7 @@ export interface NarrativeArc extends $ObjectTypeDefinition {
     strictProps: NarrativeArc.StrictProps;
     requiredProps: 'entityId';
     apiName: 'NarrativeArc';
-    description: 'A story trajectory that tracks the evolution of an organism or its organs over time.';
+    description: "A structured story progression segment that tracks the organism's narrative state through defined phases.";
     displayName: 'Narrative Arc';
     icon: {
       type: 'blueprint';
@@ -141,10 +162,10 @@ export interface NarrativeArc extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentOrganism: $ObjectMetadata.Link<Organism, false>;
@@ -157,15 +178,15 @@ export interface NarrativeArc extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArcTitle'
+       *   display name: 'ArcPhase'
        */
-      arcTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      arcPhase: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ChapterCount'
+       *   display name: 'CanonicalTargetId'
        */
-      chapterCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +220,33 @@ export interface NarrativeArc extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsClimactic'
+       *   display name: 'IsReversed'
        */
-      isClimactic: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isReversed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastChapterAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastChapterAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProgressRatio'
+       */
+      progressRatio: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedAt'
+       */
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

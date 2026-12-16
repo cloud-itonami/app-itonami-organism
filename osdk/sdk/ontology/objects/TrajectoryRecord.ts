@@ -17,15 +17,18 @@ import type {
 
 export namespace TrajectoryRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'deviationMagnitude'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isReversed'
-    | 'pathLabel'
-    | 'progressRatio'
+    | 'ontologyVerificationState'
     | 'recordedAt'
+    | 'repositoryAnchorId'
+    | 'trajectoryPoint'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -37,9 +40,21 @@ export namespace TrajectoryRecord {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeviationMagnitude'
+     */
+    readonly deviationMagnitude: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +88,27 @@ export namespace TrajectoryRecord {
     /**
      *   property status: active
      *
-     *   display name: 'PathLabel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pathLabel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ProgressRatio'
-     */
-    readonly progressRatio: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RecordedAt'
      */
     readonly recordedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TrajectoryPoint'
+     */
+    readonly trajectoryPoint: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface TrajectoryRecord extends $ObjectTypeDefinition {
     strictProps: TrajectoryRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TrajectoryRecord';
-    description: 'A recorded data point tracking the movement or progression of an organism or organ along a defined path.';
+    description: "An immutable record of movement or state change along the organism's narrative trajectory.";
     displayName: 'Trajectory Record';
     icon: {
       type: 'blueprint';
@@ -139,10 +160,10 @@ export interface TrajectoryRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentArc: $ObjectMetadata.Link<NarrativeArc, false>;
@@ -154,9 +175,21 @@ export interface TrajectoryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeviationMagnitude'
+       */
+      deviationMagnitude: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +223,27 @@ export interface TrajectoryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PathLabel'
+       *   display name: 'OntologyVerificationState'
        */
-      pathLabel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ProgressRatio'
-       */
-      progressRatio: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RecordedAt'
        */
       recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TrajectoryPoint'
+       */
+      trajectoryPoint: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

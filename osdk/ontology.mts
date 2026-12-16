@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-organism under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,20 +128,23 @@ export const objOrganism = defineObject({
   apiName: "Organism",
   displayName: "Organism",
   pluralDisplayName: "Organisms",
-  description: "The root living entity that encompasses all organs, social bonds, and narrative arcs.",
+  description: "The central living entity that aggregates vital organs, social bonds, and narrative arcs into a coherent whole.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     name: str(),
-    generation: int(),
+    vitalityScore: dbl(),
     isDormant: bool(),
     lastPulseAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,20 +154,23 @@ export const objVitalOrgan = defineObject({
   apiName: "VitalOrgan",
   displayName: "Vital Organ",
   pluralDisplayName: "Vital Organs",
-  description: "A critical organ or subsystem within the organism that sustains life functions.",
+  description: "A critical subsystem of the organism responsible for a specific function such as narration, socialization, or observatory monitoring.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     organType: str(),
-    vitalityScore: dbl(),
-    isFailing: bool(),
-    lastInspectionAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    healthRatio: dbl(),
+    isSevered: bool(),
+    lastInspectedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -130,20 +180,23 @@ export const objSocialBond = defineObject({
   apiName: "SocialBond",
   displayName: "Social Bond",
   pluralDisplayName: "Social Bonds",
-  description: "A relational connection between organisms or organs that governs interaction patterns.",
+  description: "A relational link between organisms or between an organism and an external narrative entity, carrying trust and resonance metadata.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    bondType: str(),
-    strength: dbl(),
+    bondStrength: dbl(),
+    resonanceFrequency: int(),
     isSevered: bool(),
-    formedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastPulseAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -153,43 +206,23 @@ export const objNarrativeArc = defineObject({
   apiName: "NarrativeArc",
   displayName: "Narrative Arc",
   pluralDisplayName: "Narrative Arcs",
-  description: "A story trajectory that tracks the evolution of an organism or its organs over time.",
+  description: "A structured story progression segment that tracks the organism's narrative state through defined phases.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    arcTitle: str(),
-    chapterCount: int(),
-    isClimactic: bool(),
-    lastChapterAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objWatchdogSignal = defineObject({
-  apiName: "WatchdogSignal",
-  displayName: "Watchdog Signal",
-  pluralDisplayName: "Watchdog Signals",
-  description: "An alert or monitoring signal emitted when an organ or organism deviates from expected parameters.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    severity: str(),
-    signalValue: dbl(),
-    isAcknowledged: bool(),
-    emittedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    arcPhase: str(),
+    progressRatio: dbl(),
+    isReversed: bool(),
+    startedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -199,33 +232,62 @@ export const objTrajectoryRecord = defineObject({
   apiName: "TrajectoryRecord",
   displayName: "Trajectory Record",
   pluralDisplayName: "Trajectory Records",
-  description: "A recorded data point tracking the movement or progression of an organism or organ along a defined path.",
+  description: "An immutable record of movement or state change along the organism's narrative trajectory.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    pathLabel: str(),
-    progressRatio: dbl(),
+    trajectoryPoint: int(),
+    deviationMagnitude: dbl(),
     isReversed: bool(),
     recordedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkOrganismHasOrgan = defineLink({
-  apiName: "organismHasOrgan",
+export const objWatchdogSignal = defineObject({
+  apiName: "WatchdogSignal",
+  displayName: "Watchdog Signal",
+  pluralDisplayName: "Watchdog Signals",
+  description: "An alert signal emitted by the observatory organ when anomalous conditions are detected within the organism.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    severity: str(),
+    signalCount: int(),
+    isAcknowledged: bool(),
+    emittedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkOrganismHasVitalOrgan = defineLink({
+  apiName: "organismHasVitalOrgan",
   one: {
     object: objOrganism,
     metadata: {
-      apiName: "organRecords",
-      displayName: "organRecords",
-      pluralDisplayName: "organRecords",
+      apiName: "vitalOrgans",
+      displayName: "vitalOrgans",
+      pluralDisplayName: "vitalOrgans",
       visibility: "NORMAL",
     },
   },
@@ -241,14 +303,14 @@ export const linkOrganismHasOrgan = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkOrganismHasBond = defineLink({
-  apiName: "organismHasBond",
+export const linkOrganismMaintainsSocialBond = defineLink({
+  apiName: "organismMaintainsSocialBond",
   one: {
     object: objOrganism,
     metadata: {
-      apiName: "bondRecords",
-      displayName: "bondRecords",
-      pluralDisplayName: "bondRecords",
+      apiName: "socialBonds",
+      displayName: "socialBonds",
+      pluralDisplayName: "socialBonds",
       visibility: "NORMAL",
     },
   },
@@ -264,14 +326,14 @@ export const linkOrganismHasBond = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkOrganismHasArc = defineLink({
-  apiName: "organismHasArc",
+export const linkOrganismCarriesNarrativeArc = defineLink({
+  apiName: "organismCarriesNarrativeArc",
   one: {
     object: objOrganism,
     metadata: {
-      apiName: "arcRecords",
-      displayName: "arcRecords",
-      pluralDisplayName: "arcRecords",
+      apiName: "narrativeArcs",
+      displayName: "narrativeArcs",
+      pluralDisplayName: "narrativeArcs",
       visibility: "NORMAL",
     },
   },
@@ -287,31 +349,8 @@ export const linkOrganismHasArc = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkOrganEmitsSignal = defineLink({
-  apiName: "organEmitsSignal",
-  one: {
-    object: objVitalOrgan,
-    metadata: {
-      apiName: "signalRecords",
-      displayName: "signalRecords",
-      pluralDisplayName: "signalRecords",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objWatchdogSignal,
-    metadata: {
-      apiName: "parentOrgan",
-      displayName: "parentOrgan",
-      pluralDisplayName: "parentOrgan",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkArcTracksTrajectory = defineLink({
-  apiName: "arcTracksTrajectory",
+export const linkNarrativeArcHasTrajectoryRecord = defineLink({
+  apiName: "narrativeArcHasTrajectoryRecord",
   one: {
     object: objNarrativeArc,
     metadata: {
@@ -333,16 +372,85 @@ export const linkArcTracksTrajectory = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkWatchdogSignalTargetsOrgan = defineLink({
+  apiName: "watchdogSignalTargetsOrgan",
+  one: {
+    object: objWatchdogSignal,
+    metadata: {
+      apiName: "targetOrgan",
+      displayName: "targetOrgan",
+      pluralDisplayName: "targetOrgan",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objVitalOrgan,
+    metadata: {
+      apiName: "relatedSignals",
+      displayName: "relatedSignals",
+      pluralDisplayName: "relatedSignals",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "itonamiOrganismToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiOrganismGovernedRecords",
+      displayName: "itonamiOrganismGovernedRecords",
+      pluralDisplayName: "itonamiOrganismGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objOrganism,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "itonamiOrganismToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiOrganismDomainItems",
+      displayName: "itonamiOrganismDomainItems",
+      pluralDisplayName: "itonamiOrganismDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objOrganism,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionPulseOrganism = defineCreateObjectAction({
   objectType: objOrganism,
   apiName: "pulse-organism",
   displayName: "Pulse Organism",
-  description: "Updates the organism's lastPulseAt timestamp and sets isDormant to false, simulating a vital pulse.",
+  description: "Triggers a vitality pulse across the organism, updating the lastPulseAt timestamp and recalculating the vitalityScore.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     name: reqStr(),
-    generation: reqInt(),
+    vitalityScore: reqDbl(),
     isDormant: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -356,13 +464,13 @@ export const actionInspectOrgan = defineCreateObjectAction({
   objectType: objVitalOrgan,
   apiName: "inspect-organ",
   displayName: "Inspect Organ",
-  description: "Refreshes the vitalityScore and lastInspectionAt for the targeted organ, resetting isFailing if score exceeds 0.7.",
+  description: "Performs a diagnostic inspection of a vital organ, updating healthRatio and lastInspectedAt.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     organType: reqStr(),
-    vitalityScore: reqDbl(),
-    isFailing: reqBool(),
+    healthRatio: reqDbl(),
+    isSevered: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -375,12 +483,12 @@ export const actionSeverBond = defineCreateObjectAction({
   objectType: objSocialBond,
   apiName: "sever-bond",
   displayName: "Sever Bond",
-  description: "Sets isSevered to true and zeroes out the bond strength for the targeted social bond.",
+  description: "Severs a social bond, setting isSevered to true and decrementing bondStrength.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    bondType: reqStr(),
-    strength: reqDbl(),
+    bondStrength: reqDbl(),
+    resonanceFrequency: reqInt(),
     isSevered: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -394,32 +502,13 @@ export const actionAdvanceArc = defineCreateObjectAction({
   objectType: objNarrativeArc,
   apiName: "advance-arc",
   displayName: "Advance Arc",
-  description: "Increments chapterCount by one and updates lastChapterAt; sets isClimactic to true when chapterCount reaches 12.",
+  description: "Advances the narrative arc to the next phase, incrementing progressRatio and updating arcPhase.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    arcTitle: reqStr(),
-    chapterCount: reqInt(),
-    isClimactic: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionAcknowledgeSignal = defineCreateObjectAction({
-  objectType: objWatchdogSignal,
-  apiName: "acknowledge-signal",
-  displayName: "Acknowledge Signal",
-  description: "Sets isAcknowledged to true on the targeted watchdog signal to clear the alert.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    severity: reqStr(),
-    signalValue: reqDbl(),
-    isAcknowledged: reqBool(),
+    arcPhase: reqStr(),
+    progressRatio: reqDbl(),
+    isReversed: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -432,13 +521,32 @@ export const actionReverseTrajectory = defineCreateObjectAction({
   objectType: objTrajectoryRecord,
   apiName: "reverse-trajectory",
   displayName: "Reverse Trajectory",
-  description: "Toggles isReversed to its opposite value and recalculates progressRatio accordingly.",
+  description: "Marks a trajectory record as reversed, enabling rollback of narrative state.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    pathLabel: reqStr(),
-    progressRatio: reqDbl(),
+    trajectoryPoint: reqInt(),
+    deviationMagnitude: reqDbl(),
     isReversed: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionAcknowledgeSignal = defineCreateObjectAction({
+  objectType: objWatchdogSignal,
+  apiName: "acknowledge-signal",
+  displayName: "Acknowledge Signal",
+  description: "Acknowledges a watchdog signal, setting isAcknowledged to true to suppress further escalation.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    severity: reqStr(),
+    signalCount: reqInt(),
+    isAcknowledged: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

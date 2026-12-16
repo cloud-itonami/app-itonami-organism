@@ -18,24 +18,33 @@ import type {
 
 export namespace VitalOrgan {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isFailing'
-    | 'lastInspectionAt'
+    | 'healthRatio'
+    | 'isSevered'
+    | 'lastInspectedAt'
+    | 'ontologyVerificationState'
     | 'organType'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'vitalityScore';
+    | 'validationDigest';
 
   export interface Links {
     readonly parentOrganism: $SingleLinkAccessor<Organism>;
-    readonly signalRecords: WatchdogSignal.ObjectSet;
+    readonly relatedSignals: $SingleLinkAccessor<WatchdogSignal>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,21 +78,39 @@ export namespace VitalOrgan {
     /**
      *   property status: active
      *
-     *   display name: 'IsFailing'
+     *   display name: 'HealthRatio'
      */
-    readonly isFailing: $PropType['boolean'] | undefined;
+    readonly healthRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspectionAt'
+     *   display name: 'IsSevered'
      */
-    readonly lastInspectionAt: $PropType['timestamp'] | undefined;
+    readonly isSevered: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastInspectedAt'
+     */
+    readonly lastInspectedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'OrganType'
      */
     readonly organType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,12 +123,6 @@ export namespace VitalOrgan {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VitalityScore'
-     */
-    readonly vitalityScore: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -132,7 +153,7 @@ export interface VitalOrgan extends $ObjectTypeDefinition {
     strictProps: VitalOrgan.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VitalOrgan';
-    description: 'A critical organ or subsystem within the organism that sustains life functions.';
+    description: 'A critical subsystem of the organism responsible for a specific function such as narration, socialization, or observatory monitoring.';
     displayName: 'Vital Organ';
     icon: {
       type: 'blueprint';
@@ -141,19 +162,25 @@ export interface VitalOrgan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentOrganism: $ObjectMetadata.Link<Organism, false>;
-      signalRecords: $ObjectMetadata.Link<WatchdogSignal, true>;
+      relatedSignals: $ObjectMetadata.Link<WatchdogSignal, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,21 +214,39 @@ export interface VitalOrgan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFailing'
+       *   display name: 'HealthRatio'
        */
-      isFailing: $PropertyDef<'boolean', 'nullable', 'single'>;
+      healthRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspectionAt'
+       *   display name: 'IsSevered'
        */
-      lastInspectionAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isSevered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastInspectedAt'
+       */
+      lastInspectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'OrganType'
        */
       organType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,12 +259,6 @@ export interface VitalOrgan extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VitalityScore'
-       */
-      vitalityScore: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.VitalOrgan';
     status: 'ACTIVE';

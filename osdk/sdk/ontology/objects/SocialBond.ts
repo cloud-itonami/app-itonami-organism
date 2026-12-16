@@ -17,15 +17,18 @@ import type {
 
 export namespace SocialBond {
   export type PropertyKeys =
-    | 'bondType'
+    | 'bondStrength'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'formedAt'
     | 'governanceStatus'
     | 'isSevered'
-    | 'strength'
+    | 'lastPulseAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'resonanceFrequency'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -37,9 +40,15 @@ export namespace SocialBond {
     /**
      *   property status: active
      *
-     *   display name: 'BondType'
+     *   display name: 'BondStrength'
      */
-    readonly bondType: $PropType['string'] | undefined;
+    readonly bondStrength: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,12 +76,6 @@ export namespace SocialBond {
     /**
      *   property status: active
      *
-     *   display name: 'FormedAt'
-     */
-    readonly formedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -85,9 +88,27 @@ export namespace SocialBond {
     /**
      *   property status: active
      *
-     *   display name: 'Strength'
+     *   display name: 'LastPulseAt'
      */
-    readonly strength: $PropType['double'] | undefined;
+    readonly lastPulseAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResonanceFrequency'
+     */
+    readonly resonanceFrequency: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface SocialBond extends $ObjectTypeDefinition {
     strictProps: SocialBond.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SocialBond';
-    description: 'A relational connection between organisms or organs that governs interaction patterns.';
+    description: 'A relational link between organisms or between an organism and an external narrative entity, carrying trust and resonance metadata.';
     displayName: 'Social Bond';
     icon: {
       type: 'blueprint';
@@ -139,10 +160,10 @@ export interface SocialBond extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentOrganism: $ObjectMetadata.Link<Organism, false>;
@@ -154,9 +175,15 @@ export interface SocialBond extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BondType'
+       *   display name: 'BondStrength'
        */
-      bondType: $PropertyDef<'string', 'nullable', 'single'>;
+      bondStrength: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,12 +211,6 @@ export interface SocialBond extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FormedAt'
-       */
-      formedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -202,9 +223,27 @@ export interface SocialBond extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Strength'
+       *   display name: 'LastPulseAt'
        */
-      strength: $PropertyDef<'double', 'nullable', 'single'>;
+      lastPulseAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResonanceFrequency'
+       */
+      resonanceFrequency: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

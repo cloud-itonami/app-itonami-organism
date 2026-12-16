@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace acknowledgeSignal {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,17 +59,29 @@ export namespace acknowledgeSignal {
       nullable: false;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     severity: {
       displayName: 'Severity';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    signalValue: {
-      displayName: 'SignalValue';
+    signalCount: {
+      displayName: 'SignalCount';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +98,11 @@ export namespace acknowledgeSignal {
   };
 
   /**
-   * Sets isAcknowledged to true on the targeted watchdog signal to clear the alert.
+   * Acknowledges a watchdog signal, setting isAcknowledged to true to suppress further escalation.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -97,9 +117,13 @@ export namespace acknowledgeSignal {
 
     readonly isAcknowledged: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly severity: ActionParam.PrimitiveType<'string'>;
 
-    readonly signalValue: ActionParam.PrimitiveType<'double'>;
+    readonly signalCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace acknowledgeSignal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets isAcknowledged to true on the targeted watchdog signal to clear the alert.
+     * Acknowledges a watchdog signal, setting isAcknowledged to true to suppress further escalation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: acknowledgeSignal.Params,
@@ -124,12 +148,13 @@ export namespace acknowledgeSignal {
 }
 
 /**
- * Sets isAcknowledged to true on the targeted watchdog signal to clear the alert.
+ * Acknowledges a watchdog signal, setting isAcknowledged to true to suppress further escalation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"timestamp">} [emittedAt]
@@ -137,15 +162,17 @@ export namespace acknowledgeSignal {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isAcknowledged
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} severity
- * @param {ActionParam.PrimitiveType<"double">} signalValue
+ * @param {ActionParam.PrimitiveType<"integer">} signalCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface acknowledgeSignal extends ActionDefinition<acknowledgeSignal.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'acknowledgeSignal';
-    description: 'Sets isAcknowledged to true on the targeted watchdog signal to clear the alert.';
+    description: 'Acknowledges a watchdog signal, setting isAcknowledged to true to suppress further escalation.';
     displayName: 'Acknowledge Signal';
     modifiedEntities: {
       WatchdogSignal: {
